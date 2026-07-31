@@ -1,4 +1,4 @@
-package com.example.expensemanager
+package com.nainfigueroa.expensemanager
 
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.ext.junit.runners.AndroidJUnit4

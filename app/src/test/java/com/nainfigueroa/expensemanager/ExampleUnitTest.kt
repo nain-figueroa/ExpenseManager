@@ -1,4 +1,4 @@
-package com.example.expensemanager
+package com.nainfigueroa.expensemanager
 
 import org.junit.Test
 

@@ -4,7 +4,7 @@ plugins {
 }
 
 android {
-    namespace = "com.example.expensemanager"
+    namespace = "com.nainfigueroa.expensemanager"
     compileSdk {
         version = release(37)
     }

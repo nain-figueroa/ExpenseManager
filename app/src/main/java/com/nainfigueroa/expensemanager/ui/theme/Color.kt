@@ -1,4 +1,4 @@
-package com.example.expensemanager.ui.theme
+package com.nainfigueroa.expensemanager.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
