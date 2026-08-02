@@ -6,8 +6,6 @@ import com.nainfigueroa.expensemanager.data.local.entity.Category
 class CategoryRepository(
     private val dao: CategoryDao
 ) {
-    val categoriesWithProfiles = dao.getCategoriesWithProfile()
-
     suspend fun insert(category: Category){
         dao.insert(category)
     }
@@ -18,5 +16,9 @@ class CategoryRepository(
 
     suspend fun update(category: Category){
         dao.update(category)
+    }
+
+    suspend fun getCategoriesByProfile(profileId: Long): List<Category>{
+        return dao.getCategoriesWithProfile(profileId)
     }
 }

@@ -6,8 +6,6 @@ import com.nainfigueroa.expensemanager.data.local.entity.Movement
 class MovementRepository(
     private val dao: MovementDao
 ) {
-    val movementWithCategory = dao.getMovementsWithCategory()
-
     suspend fun insert(movement: Movement){
         dao.insert(movement)
     }
@@ -18,5 +16,9 @@ class MovementRepository(
 
     suspend fun update(movement: Movement){
         dao.update(movement)
+    }
+
+    suspend fun getMovementsByCategory(categoryId: Long): List<Movement>{
+        return dao.getMovementsWithCategory(categoryId)
     }
 }

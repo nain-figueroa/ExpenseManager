@@ -3,11 +3,8 @@ package com.nainfigueroa.expensemanager.data.local.dao
 import androidx.room3.Delete
 import androidx.room3.Insert
 import androidx.room3.Query
-import androidx.room3.Transaction
 import androidx.room3.Update
 import com.nainfigueroa.expensemanager.data.local.entity.Movement
-import com.nainfigueroa.expensemanager.data.local.relation.CategoryWithMovements
-import kotlinx.coroutines.flow.Flow
 
 interface MovementDao {
     @Insert
@@ -18,8 +15,6 @@ interface MovementDao {
 
     @Delete
     suspend fun delete(movement: Movement)
-
-    @Transaction
-    @Query("SELECT * FROM movements")
-    fun getMovementsWithCategory(): Flow<List<CategoryWithMovements>>
+    @Query("SELECT * FROM movements WHERE id_category = :categoryId")
+    suspend fun getMovementsWithCategory(categoryId: Long): List<Movement>
 }
